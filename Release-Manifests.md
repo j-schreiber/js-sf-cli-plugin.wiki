@@ -45,7 +45,7 @@ The packages object is an ordered list of packages. Each package is evaluated in
 
 Individual parameters that are applied when a package object is evaluated.
 
-`skip_if_installed` (Optional, Default: `true`): If the desired package version is already installed on the target, this package is skipped. When false, this package is always installed.
+`skip_if_installed` (Optional, Default: `true`): If the desired package version is already installed on the target, this package is skipped. When a package is skipped, its overrides are skipped as well.
 
 `package_id` (Required): ...
 
@@ -57,7 +57,7 @@ Individual parameters that are applied when a package object is evaluated.
 
 Each package can **optionally** specify overrides that are deployed after the package is installed. Deploying this source is part of the _package rollout_. It usually consists of object overrides, email templates, or email alerts. Things that need to be packaged and installed with the package, but need to be altered on the target org after installation.
 
-When configuring overrides, you have two options: A single source path or individual source paths per environment.
+When configuring overrides, you have two options: A single source path or a mapping of source paths per environment.
 
 A single source path is always deployed after install, regardless of the target environment:
 
@@ -75,6 +75,8 @@ pims:
       qa: src/package-overrides/pims/dev
       prod: src/package-overrides/pims/prod
 ```
+
+Overrides are only deployed, if the package was installed.
 
 ## Manifest generate
 
