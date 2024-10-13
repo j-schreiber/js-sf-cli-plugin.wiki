@@ -25,10 +25,10 @@ packages:
     type: Unlocked
     package_id: 0Ho...
     version: 3.1.2
-    overrides:
-      dev: src/package-overrides/core-crm/dev
-      qa: src/package-overrides/core-crm/dev
-      prod: src/package-overrides/core-crm/prod
+  pims:
+    type: Unlocked
+    version: 2.1.1
+    package_id: ...
 ```
 
 ### Environments Object
@@ -52,6 +52,29 @@ Individual parameters that are applied when a package object is evaluated.
 `version` (Required): ...
 
 `type` (Required): ...
+
+#### Overrides
+
+Each package can **optionally** specify overrides that are deployed after the package is installed. Deploying this source is part of the _package rollout_. It usually consists of object overrides, email templates, or email alerts. Things that need to be packaged and installed with the package, but need to be altered on the target org after installation.
+
+When configuring overrides, you have two options: A single source path or individual source paths per environment.
+
+A single source path is always deployed after install, regardless of the target environment:
+
+```yaml
+pims:
+  overrides: src/package-overrides/pims
+```
+
+Individual paths for each environment can be specified for every env in the `environments` object. If you define individual paths, the engine only deploys mapped environments. That means, if you define `prod` in your `environments` object, but do not specify a path for `prod` in package overrides, the engine does not deploy post install source if the package is installed on `prod`.
+
+```yaml
+pims:
+    overrides:
+      dev: src/package-overrides/pims/dev
+      qa: src/package-overrides/pims/dev
+      prod: src/package-overrides/pims/prod
+```
 
 ## Manifest generate
 
