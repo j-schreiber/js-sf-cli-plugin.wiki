@@ -78,14 +78,16 @@ pims:
 
 Overrides are only deployed, if the package was installed.
 
-# Manifest generate
+# Command Concepts
+
+## Manifest generate
 
 Reserved for future use
 
-# Manifest validate
+## Manifest validate
 
 Reserved for future use
 
-# Manifest rollout
+## Manifest rollout
 
 placeholder
