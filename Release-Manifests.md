@@ -31,17 +31,17 @@ packages:
     package_id: ...
 ```
 
-### Environments Object
+## Environments Object
 
 Environments are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest. Environments are optional, they only need to be defined, if you want to deploy different source based on the target environment.
 
 The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match can be used for downstream tasks (such as package overrides).
 
-### Packages Object
+## Packages Object
 
 The packages object is an ordered list of packages. Each package is evaluated individually. Each entry consists of an arbitrary name for the package (e.g. `utils`, `sales`, `order_management`, etc) and the package's definition.
 
-#### Properties
+### Properties
 
 Individual parameters that are applied when a package object is evaluated.
 
@@ -53,7 +53,7 @@ Individual parameters that are applied when a package object is evaluated.
 
 `type` (Required): ...
 
-#### Overrides
+### Overrides
 
 Each package can **optionally** specify overrides that are deployed after the package is installed. Deploying this source is part of the _package rollout_. It usually consists of object overrides, email templates, or email alerts. Things that need to be packaged and installed with the package, but need to be altered on the target org after installation.
 
@@ -78,13 +78,14 @@ pims:
 
 Overrides are only deployed, if the package was installed.
 
-## Manifest generate
+# Manifest generate
 
 Reserved for future use
 
-## Manifest validate
+# Manifest validate
 
 Reserved for future use
 
-## Manifest rollout
+# Manifest rollout
 
+placeholder
