@@ -1,8 +1,10 @@
-A release manifest is a **complete definition** of all packages and unpackaged metadata that should be present on the target org. The manifest describes the desired state, not the things that change with this release. Commands in this hierarchy let you generate, validate and install release manifests.
+A release manifest is a **complete definition** of all packages and unpackaged metadata that should be present on the target org. The manifest describes the desired state, not the things that change with this release.
+
+Commands in this hierarchy let you generate, validate and install release manifests.
 
 ## Understanding the manifest
 
-The manifest can be stored in the root folder as `release-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#Org-Hierarchy) are in sync.
+The manifest can be stored in the root folder as `release-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy) are in sync.
 
 ```yaml
 environments:
@@ -14,6 +16,7 @@ packages:
     type: Unlocked
     package_id: 0Ho...
     version: 1.30.3
+    skip_if_installed: false
   lwc_utils:
     type: Unlocked
     package_id: 0Ho...
@@ -22,14 +25,33 @@ packages:
     type: Unlocked
     package_id: 0Ho...
     version: 3.1.2
-    post_install:
+    overrides:
+      dev: src/package-overrides/core-crm/dev
+      qa: src/package-overrides/core-crm/dev
+      prod: src/package-overrides/core-crm/prod
 ```
 
-### Environments
+### Environments Object
 
-Environments are the fundamental link between your [Org Hierarchy]() and the release manifest.
+Environments are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest. Environments are optional, they only need to be defined, if you want to deploy different source based on the target environment.
 
-### Packages
+The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match can be used for downstream tasks (such as package overrides).
+
+### Packages Object
+
+The packages object is an ordered list of packages. Each package is evaluated individually. Each entry consists of an arbitrary name for the package (e.g. `utils`, `sales`, `order_management`, etc) and the package's definition.
+
+#### Properties
+
+Individual parameters that are applied when a package object is evaluated.
+
+`skip_if_installed` (Optional, Default: `true`): If the desired package version is already installed on the target, this package is skipped. When false, this package is always installed.
+
+`package_id` (Required): ...
+
+`version` (Required): ...
+
+`type` (Required): ...
 
 ## Manifest generate
 
