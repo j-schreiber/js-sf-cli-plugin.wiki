@@ -78,6 +78,31 @@ pims:
 
 Overrides are only deployed, if the package was installed.
 
+# Injecting Installation Keys
+
+Installation keys are treated as secrets. You can't set them via command parameters or hard-code them in the plan file. Instead, they are set as environment variables. Your plan file defines the variable name that is expanded to read the the installation key.
+
+```yaml
+pims:
+    package_id: 0Ho0X0000000000AAA
+    installation_key: PIMS_INSTALLATION_KEY
+```
+
+If you want to run the command locally, you can store installation keys in a file and set the key-file as a parameter for the rollout command. For example, create a file `keys.env` in a folder `secrets` in your project with your installation keys.
+
+```bash
+# your actual installation keys - don't commit this!
+PIMS_INSTALLATION_KEY=TJHfwVFUGw...
+CORE_INSTALLATION_KEY=xiEdLdUQGoQ...
+etc
+```
+
+Now, you can use this file when running the rollout command.
+
+```bash
+sf jsc manifest rollout --manifest my-org-manifest.yaml --installation-keys secrets/keys.env
+```
+
 # Command Concepts
 
 ## Manifest generate
