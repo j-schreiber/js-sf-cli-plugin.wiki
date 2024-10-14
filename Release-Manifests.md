@@ -78,14 +78,17 @@ pims:
 
 Overrides are only deployed, if the package was installed.
 
-# Injecting Installation Keys
+# Handling Installation Keys
 
-Installation keys are treated as secrets. You can't set them via command parameters or hard-code them in the plan file. Instead, they are set as environment variables. Your plan file defines the variable name that is expanded to read the the installation key.
+Installation keys are treated as secrets. You can't set them via command parameters or hard-code them in the manifest file. Instead, they are set as environment variables. Your plan file defines the variable name that is read for the installation key. If a package does not define an installation key variable name in the manifest, the engine tries to install it without a key.
 
 ```yaml
 pims:
-    package_id: 0Ho0X0000000000AAA
-    installation_key: PIMS_INSTALLATION_KEY
+  package_id: 0Ho0X0000000000AAA
+  installation_key: PIMS_INSTALLATION_KEY
+core_crm:
+  package_id: 0Ho0X0000000001AAA
+  installation_key: CORE_INSTALLATION_KEY
 ```
 
 If you want to run the command locally, you can store installation keys in a file and set the key-file as a parameter for the rollout command. For example, create a file `keys.env` in a folder `secrets` in your project with your installation keys.
