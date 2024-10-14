@@ -70,10 +70,10 @@ Individual paths for each environment can be specified for every env in the `env
 
 ```yaml
 pims:
-    overrides:
-      dev: src/package-overrides/pims/dev
-      qa: src/package-overrides/pims/dev
-      prod: src/package-overrides/pims/main
+  overrides:
+    dev: src/package-overrides/pims/dev
+    qa: src/package-overrides/pims/dev
+    prod: src/package-overrides/pims/main
 ```
 
 Overrides are only deployed, if the package was installed.
