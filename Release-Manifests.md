@@ -63,17 +63,17 @@ A single source path is always deployed after install, regardless of the target 
 
 ```yaml
 pims:
-  overrides: src/package-overrides/pims
+  overrides: src/package-overrides/pims/main
 ```
 
-Individual paths for each environment can be specified for every env in the `environments` object. If you define individual paths, the engine only deploys mapped environments. That means, if you define `prod` in your `environments` object, but do not specify a path for `prod` in package overrides, the engine does not deploy post install source if the package is installed on `prod`.
+Individual paths for each environment can be specified for every env in the `environments` object. If you define individual paths, the engine only deploys mapped environments. In other words: If you define `prod` in your `environments` object, but do not specify a path for `prod` in package overrides, no post install source will be deployed, if the package is installed on `prod`.
 
 ```yaml
 pims:
     overrides:
       dev: src/package-overrides/pims/dev
       qa: src/package-overrides/pims/dev
-      prod: src/package-overrides/pims/prod
+      prod: src/package-overrides/pims/main
 ```
 
 Overrides are only deployed, if the package was installed.
