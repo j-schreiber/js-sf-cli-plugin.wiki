@@ -90,6 +90,10 @@ Now, you can use this file when running the rollout command.
 sf jsc manifest rollout --manifest my-org-manifest.yaml --installation-keys secrets/keys.env
 ```
 
+### Managed Packages
+
+Similar to unlocked packages, you can also specify managed packages. However, no DevHub is required.
+
 ### Unpackaged
 
 Any unpackaged metadata (in source format) can be specified as an "Unpackaged" artifact. A release manifest fundamentally does not distinguish between basic org settings, a package override or an unpackaged app. Its up to you how you organize the source files and configure your manifest to roll them out.
