@@ -11,39 +11,48 @@ environments:
   dev: admin@example.com.dev
   qa: admin@example.com.qa
   prod: admin@example.com
-packages:
+artifacts:
+  org_settings:
+    type: Unpackaged
+    path: src/unpackaged/org-settings
   apex_utils:
-    type: Unlocked
+    type: UnlockedPackage
     package_id: 0Ho...
     version: 1.30.3
     skip_if_installed: false
   lwc_utils:
-    type: Unlocked
+    type: UnlockedPackage
     package_id: 0Ho...
     version: 1.0.0
   core_crm:
-    type: Unlocked
+    type: UnlockedPackage
     package_id: 0Ho...
     version: 3.1.2
   pims:
-    type: Unlocked
+    type: UnlockedPackage
     version: 2.1.1
     package_id: ...
+  pims_overrides:
+    type: Unpackaged
+    path: src/unpackaged/package-overrides/pims
 ```
 
-## Environments Object
+## Environments
 
 Environments are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest. Environments are optional, they only need to be defined, if you want to deploy different source based on the target environment.
 
 The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match can be used for downstream tasks (such as package overrides).
 
-## Packages Object
+## Artifacts
 
-The packages object is an ordered list of packages. Each package is evaluated individually. Each entry consists of an arbitrary name for the package (e.g. `utils`, `sales`, `order_management`, etc) and the package's definition.
+This object is an ordered list of artifacts to deploy or install on the target org. Each artifact is evaluated individually. Each entry consists of an arbitrary name of the artifact (e.g. `utils`, `sales`, `order_management`, etc) and its definition.
 
-### Properties
+### Unlocked Packages
 
-Individual parameters that are applied when a package object is evaluated.
+Unlocked packages are the most obvious artifacts. They make use of a DevHub's native artifact registry. They are currently only supported, if the specified DevHub (at pipeline level) owns all packages.
+You must specify the package id and the desired version to install, so the engine can resolve it to the correct subscriber package version id.
+
+Unlocked packages are installed with the basic "sf package install" command and allow some additional options.
 
 `skip_if_installed` (Optional, Default: `true`): If the desired package version is already installed on the target, this package is skipped. When a package is skipped, its overrides are skipped as well.
 
@@ -51,34 +60,9 @@ Individual parameters that are applied when a package object is evaluated.
 
 `version` (Required): ...
 
-`type` (Required): ...
+`installation_key` (Optional): ...
 
-### Overrides
-
-Each package can **optionally** specify overrides that are deployed after the package is installed. Deploying this source is part of the _package rollout_. It usually consists of object overrides, email templates, or email alerts. Things that need to be packaged and installed with the package, but need to be altered on the target org after installation.
-
-When configuring overrides, you have two options: A single source path or a mapping of source paths per environment.
-
-A single source path is always deployed after install, regardless of the target environment:
-
-```yaml
-pims:
-  overrides: src/package-overrides/pims/main
-```
-
-Individual paths for each environment can be specified for every env in the `environments` object. If you define individual paths, the engine only deploys mapped environments. In other words: If you define `prod` in your `environments` object, but do not specify a path for `prod` in package overrides, no post install source will be deployed, if the package is installed on `prod`.
-
-```yaml
-pims:
-  overrides:
-    dev: src/package-overrides/pims/dev
-    qa: src/package-overrides/pims/dev
-    prod: src/package-overrides/pims/main
-```
-
-Overrides are only deployed, if the package was installed.
-
-# Handling Installation Keys
+#### Handling Installation Keys
 
 Installation keys are treated as secrets. You can't set them via command parameters or hard-code them in the manifest file. Instead, they are set as environment variables. Your plan file defines the variable name that is read for the installation key. If a package does not define an installation key variable name in the manifest, the engine tries to install it without a key.
 
@@ -105,6 +89,47 @@ Now, you can use this file when running the rollout command.
 ```bash
 sf jsc manifest rollout --manifest my-org-manifest.yaml --installation-keys secrets/keys.env
 ```
+
+### Unpackaged
+
+Any unpackaged metadata (in source format) can be specified as an "Unpackaged" artifact. A release manifest fundamentally does not distinguish between basic org settings, a package override or an unpackaged app. Its up to you how you organize the source files and configure your manifest to roll them out.
+
+`skip_if_unchanged` (Optional, Default: true): Similar to an unlocked package, you can tell the engine to skip 
+
+#### Source Path
+
+Each unpackaged artifact has two options: a single source path or a mapping of source paths per environment. A single path always deploys the same source, regardless of the target environment: 
+
+```yaml
+pims_overrides:
+  type: Unpackaged
+  path: src/package-overrides/pims/main
+```
+
+Individual paths for each environment can be specified for every env in the `environments` object. If you define individual paths, the engine only deploys mapped environments. In other words: If you define `prod` in your `environments` object, but do not specify a path for `prod` in package overrides, no post install source will be deployed, if the package is installed on `prod`.
+
+```yaml
+pims_overrides:
+  type: Unpackaged
+  path:
+    dev: src/package-overrides/pims/dev
+    qa: src/package-overrides/pims/dev
+    prod: src/package-overrides/pims/main
+```
+
+## Options
+
+The behaviour of the engine can be configured to certain aspects. If a setting can be set on manifest level and artifact level, the artifact always takes precedence, if present.
+
+**Currently, settings are not implemented. Default behaviour is executed.**
+
+`skip_if_installed` (Default: true): For all package artifacts, skip installation if the resolved version is already installed
+
+`requires_promoted_versions` (Default: true): Validate, that the package version is promoted and fail, if it isn't. Ignores if the target org is a Sandbox or Production.
+  
+`strict_environments` (Default: true): If false, ignores, if the target org is not present in mapped environments. If no match is found for a path-mapping, the step is skipped. If true, an error is raised.
+ 
+`pipefail` (Default: true): If true, an error in the artifacts pipe fails the entire rollout. If false, the rollout proceeds (but other errors may occur, due to dependencies).
 
 # Command Concepts
 
