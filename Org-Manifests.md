@@ -1,10 +1,10 @@
-A release manifest is a **complete definition** of all packages and unpackaged metadata that should be present on the target org. The manifest describes the desired state, not the things that change with this release.
+A org manifest is a **complete definition** of all packages and unpackaged metadata that should be present on the target org. The manifest describes the desired state, not the things that change with this release.
 
 Commands in this hierarchy let you generate, validate and install release manifests.
 
 # Understanding a manifest
 
-The manifest can be stored in the root folder as `release-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy) are in sync.
+The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy) are in sync.
 
 ```yaml
 environments:
