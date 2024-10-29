@@ -1,1 +1,3 @@
-.
+The Product Delivery Model fundamentally comes down to how you roll out new updates to your users. Packages are just a way to modularise. It is a (mostly) technical decision which package implements certain functionality or if something is deployed as unpackaged metadata. In the end, users are primarily interested in the total functionality of the entire system.
+
+That's what an Org Manifest does: It configures, what modules (packaged or unpackaged) comprise a system. It works best for teams that think of their packages as a software catalogue, and their target org(s)
