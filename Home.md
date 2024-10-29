@@ -4,7 +4,9 @@ This wiki focusses on an in-depth explanation of the concepts and considerations
 
 ## Manifest Commands
 
-A release manifest defines a desired state of packaged and unpackaged metadata for a target org. Read more here: [Release Manifests](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Release-Manifests)
+An Org Manifest defines a desired state of packaged and unpackaged metadata for a target org. Read more here: [Org Manifests](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Org-Manifests)
+
+Org Manifests are designed around teams that embrace the product-delivery model. It works best with Unlocked Packages, if teams consider their package versions "product increments". Read more here: [Product-delivery Model with Org Manifests](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Product-delivery-model-org-manifests)
 
 ## Plan Commands
 
