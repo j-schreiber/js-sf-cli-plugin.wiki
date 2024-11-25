@@ -33,9 +33,24 @@ objects:
     queryString: SELECT Id,AccountId FROM Opportunity LIMIT 10
 ```
 
-### The "Object" Definition
+### Define the Query
 
 ...
 
 ### Exports and Parent Binds
 
+...
+
+## Running an Export
+
+Once your plan is configured, you should quickly validate it against the source org. This command will try to resolve all `objectNames` in your plan, verify that bound parent ids are exported before using them, and that all query strings resolve to valid SOQL.
+
+```bash
+sf jsc data export -p my-test-plan.yaml -o MyProductionOrg --validate-only
+```
+
+Then, then it. The default output directory is an `exports/plan-name` folder in your project root.
+
+```bash
+sf jsc data export -p my-test-plan.yaml -o MyProductionOrg
+```
