@@ -4,7 +4,7 @@ Migration plans allow you to program a series of steps that to export data from 
 
 ## Configuring a Plan
 
-A plan consists of a name and an ordered list of objects to export.
+A plan consists of a name and an ordered list of objects to export. The most simple plan exports a single object with a simple query:
 
 ```yaml
 name: Simple Test Plan
@@ -13,24 +13,35 @@ objects:
     queryString: SELECT Id,Name FROM Account
 ```
 
-A more complex example shows the variations
+In reality, plans can include multiple objects, export ids and make them available to other queries:
 
 ```yaml
-name: Complex Test Plan
+name: Test Data Export Plan
 objects:
   - objectName: Account
-    queryFile: test/data/soql/accounts.sql
-    exportIds: myAccountIds
+    queryString: SELECT Id,Name FROM Account WHERE Type = 'Civilian Ship'
+    exports:
+      Id: testAccIds
   - objectName: Contact
     query:
       fetchAllFields: true
-      parent:
+      bind:
         field: AccountId
-        variable: myAccountIds
+        variable: testAccIds
+    exports:
+      Id: contactIds
   - objectName: Order
-    queryString: SELECT Id,AccountId,BillToContactId FROM Order LIMIT 100
+    query:
+      fetchAllFields: true
+      bind:
+        field: AccountId
+        variable: testAccIds
   - objectName: Opportunity
-    queryString: SELECT Id,AccountId FROM Opportunity LIMIT 10
+    query:
+      fetchAllFields: true
+      bind:
+        field: ContactId
+        variable: contactIds
 ```
 
 ### Define the Query
@@ -39,7 +50,45 @@ objects:
 
 ### Exports and Parent Binds
 
-...
+This syntax allows to execute similar functionality like the common `WHERE Id IN :accIds` syntax from Apex. Due to technical limitations, the query plan only allows to bind a single variable, not multiple ones (something like `WHERE Id IN :accIds AND OwnerId IN :ownerIds` is **not** possible).
+
+#### Simple Exports Syntax
+
+You can configure multiple exports. You need to make sure, that the exports are also included in the query.
+
+```yaml
+- objectName: Account
+  exports:
+    Id: accIds
+    OwnerId: myAccOwners
+    ParentId: parentAccIds
+```
+
+#### Merge Multiple Exports
+
+It is possible to export different Ids (also from different objects) to the same variable. This is useful, if you plan to use the variable to filter a polymorphic lookupfield such as `Task.WhatId` or `ContentDocumentLink.LinkedEntityId`.
+
+```yaml
+- objectName: Account
+  exports:
+    Id: linkedEntityIds
+- objectName: Case
+  exports:
+    Id: linkedEntityIds
+```
+
+#### Binding Exports
+
+After a variable has been exported, it is available to all objects that are queried after it. You simply need to `bind` it in the `query` of the object. This feature can only be used, if you construct the query string dynamically (it cannot be used with `queryFile` or `queryString`.
+
+```yaml
+- objectName: Contact
+  query:
+    fetchAllFields: true
+    bind:
+      field: AccountId
+      variable: myAccIds
+```
 
 ## Running an Export
 
