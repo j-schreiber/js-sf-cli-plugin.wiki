@@ -54,7 +54,7 @@ This syntax allows to execute similar functionality like the common `WHERE Id IN
 
 #### Simple Exports Syntax
 
-You can configure multiple exports. You need to make sure, that the exports are also included in the query.
+An export consists of a simple key-value pair: `FieldApiName` and `localVariableName`. You can configure multiple exports per object. You need to make sure, that the exports are also included in the query.
 
 ```yaml
 - objectName: Account
@@ -64,9 +64,11 @@ You can configure multiple exports. You need to make sure, that the exports are 
     ParentId: parentAccIds
 ```
 
+You can select the following field types for export: `Id` (id), `Lookup` (reference), `String` (string), and `Number` (int).
+
 #### Merge Multiple Exports
 
-It is possible to export different Ids (also from different objects) to the same variable. This is useful, if you plan to use the variable to filter a polymorphic lookupfield such as `Task.WhatId` or `ContentDocumentLink.LinkedEntityId`.
+It is possible to export different fields (also from different objects) to the same variable. This is useful, if you plan to use the variable to filter a polymorphic Lookup-field such as `Task.WhatId` or `ContentDocumentLink.LinkedEntityId`.
 
 ```yaml
 - objectName: Account
