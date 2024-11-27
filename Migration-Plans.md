@@ -1,6 +1,6 @@
-Migration plans allow you to program a series of steps that to export data from a source org and import this data to a target org.
+Migration plans allow you to program a series of steps to export data from a source org and import this data to a target org.
 
-> The plugin currently only supports data export.
+> ⚠️ The plugin currently only supports data export.
 
 ## Configuring a Plan
 
