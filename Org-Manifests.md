@@ -4,7 +4,7 @@ Commands in this hierarchy let you generate, validate and rollout release manife
 
 # Understanding a manifest
 
-The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../Glossary) are in sync.
+The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../Glossary.md) are in sync.
 
 ```yaml
 environments:
