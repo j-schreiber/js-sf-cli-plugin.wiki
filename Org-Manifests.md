@@ -4,7 +4,7 @@ Commands in this hierarchy let you generate, validate and rollout release manife
 
 # Understanding a manifest
 
-The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [[Glossary#Org-Hierarchy|Org Hierarchy]] are in sync.
+The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../Glossary) are in sync.
 
 ```yaml
 environments:
@@ -41,7 +41,7 @@ artifacts:
 
 Environments are optional, you only need to define them, if you want to deploy different source based on the target environment. They are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest.
 
-The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to [[#Source Path|determine the source path]].
+The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to determine the source path. Read more here: [Source Path](#source-path).
 
 ## Artifacts
 
