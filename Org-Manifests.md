@@ -1,10 +1,10 @@
-A org manifest is a **complete definition** of all packages and unpackaged metadata that should be present on the target org. The manifest describes the desired state, not the things that change with this release.
+A org manifest is a **complete definition** of all packages and unpackaged metadata that should be "installed" on the target org. The manifest describes the desired state, not the things that change with this release.
 
-Commands in this hierarchy let you generate, validate and install release manifests.
+Commands in this hierarchy let you generate, validate and rollout release manifests. The rollout command automatically determines if an artifact needs to be installed or can be skipped.
 
 # Understanding a manifest
 
-The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossary#Org-Hierarchy) are in sync.
+The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [[Glossary#Org-Hierarchy|Org Hierarchy]] are in sync.
 
 ```yaml
 environments:
@@ -39,9 +39,9 @@ artifacts:
 
 ## Environments
 
-Environments are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest. Environments are optional, they only need to be defined, if you want to deploy different source based on the target environment.
+Environments are optional, you only need to define them, if you want to deploy different source based on the target environment. They are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest.
 
-The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match can be used for downstream tasks (such as package overrides).
+The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to [[#Source Path|determine the source path]].
 
 ## Artifacts
 
