@@ -13,3 +13,7 @@ The manifest is designed around teams that embrace the product-delivery model. I
 A migration plan can be used to migrate data between orgs, export data to JSON files, or import JSON files to an Org. The core concept of a plan is programming a series of queries, that are executed in sequence. Read more here: [Migration Plans](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Migration-Plans)
 
 > ⚠️ The plugin currently only supports data export.
+
+## Maintain Commands
+
+Commands in this family help you keep your org tidy. Use them to analyse deprecated components ("package garbage"), or create package-manifests to retrieve or destroy them.
