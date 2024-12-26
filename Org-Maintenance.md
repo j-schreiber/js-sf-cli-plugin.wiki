@@ -11,7 +11,7 @@ Garbage commands analyze your Org for things you don't need anymore and that are
 
 ### Garbage Collector
 
-The garbage collector (`sf jsc maintain garbage collect`) finds components that were removed from package source. It exclusively uses the Org as reference, no git diffs are performed. Most of the time, the orgs in your pipeline will be slightly different. When run on an org with now packages installed (or the packages have never been upgraded), it will find no garbage.
+The garbage collector (`sf jsc maintain garbage collect`) finds components that were removed from package source. It exclusively uses the Org as reference, no git diffs are performed. Most of the time, the orgs in your pipeline will be slightly different. When you run it against an org with no packages installed (or the packages have never been upgraded), the result will be empty:
 
 ```json
 {
@@ -26,7 +26,7 @@ The garbage collector (`sf jsc maintain garbage collect`) finds components that 
 }
 ```
 
-Consider a package upgrade where you remove a `CustomLabel` and a `CustomField`. After the new package version is installed, the garbage collector will yield the following result:
+Now consider a package upgrade where you remove a `CustomLabel` and a `CustomField`. After the new package version is installed, the garbage collector will yield the following result:
 
 ```json
 {
@@ -86,7 +86,11 @@ Which will create the following `destructiveChanges.xml` with an empty `package.
 </Package>
 ```
 
-### Specific behavior for some Metadata Types
+### Garbage Cleaner
+
+Reserved. Not implemented yet.
+
+### Specific behavior for certain Metadata Types
 
 Some metadata types are different and require special treatment. This section explains the design decisions behind some not-so-intuitive behavior.
 
@@ -105,3 +109,7 @@ When a custom object or one of its fields is deleted (not purged), it is still o
 Custom Metadata Objects (and Fields) are custom objects. The _entity definitions_ are deployed and retrieved as `CustomObject` and `CustomField`. However, records of these entities are also their own types, and you retrieve them separately: You filter for the custom metadata type itself, e.g. `MyCustomMetadata__mdt`).
 
 The entity definitions are only included in garbage, if the definitions itself were removed from a package. The records, however, are included if the individual records were removed.
+
+## Clutter Commands
+
+When deprecated components are garbage, all unpackaged components are clutter. Not happy soup. Not implemented yet.
