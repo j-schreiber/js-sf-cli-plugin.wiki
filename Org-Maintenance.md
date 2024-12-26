@@ -100,9 +100,11 @@ When you create a new flow, it is packaged as a `FlowDefinition` (prefix `300`).
 
 In source driven development, there is absolutely no reason to keep old flow versions. When you roll back, you either roll back to a previous commit, or you install an older package version. In both cases, when the flow was changed, a **new** flow version is created and set to active. Even if it was identical to an older version, you never reactivate the old one. Therefore, all outdated flow versions are treated as garbage, and are safe to delete.
 
+When the `FlowDefinition` itself is deprecated, this is a different story: Active flow versions cannot be deleted. In order to delete it, you need to set it to inactive first, then it is collected in garbage. This is not yet automated.
+
 #### Custom Fields and Custom Objects
 
-When a custom object or one of its fields is deleted (not purged), it is still on your org for 30 days. Salesforce appends the suffix `_del` (so `MyField__c` will become `MyField_del__c`). Unfortunately, these fields are still returned by the Tooling API and I have not yet found a reliable way to exclude them from results. I am considering a basic regex if the field ends with (`(_del)[\d]*(__c)`), but that would also exclude fields that were named that way deliberately 🤔.
+When a custom object or one of its fields is deleted (not purged), it is still on your org for 30 days. Salesforce appends the suffix `_del` (so `MyField__c` will become `MyField_del__c`). Unfortunately, these fields are still returned by the Tooling API and I have not yet found a way to reliably identify them (maybe we cross-reference with describe results in the future? 🤔 ). The collector simply checks for the regex `(_del)[\d]*$`. So please don't name your fields like this, if you want them to get collected.
 
 In any case, always analyze the manifest content before doing something with it!
 
