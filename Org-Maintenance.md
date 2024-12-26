@@ -7,7 +7,7 @@ Garbage commands analyze your Org for things you don't need anymore and that are
 > [!NOTE]
 > When a package is installed, the [`Package2Member`](https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/tooling_api_objects_package2member.htm) record holds the information which metadata component belongs to which package. There are several reasons, why components cannot be not deleted from the target org when a new package version is installed that has components removed. The most popular are: The package was upgraded with `DeprecateOnly` upgrade type, the component could not be deleted, because it was still referenced (mostly UI components like `LWC` or `QuickActions` that are still referenced on Layouts or ApexClasses referenced by outdated flow versions), or, simply because the component is never deleted _by design_ (`CustomFields` or `CustomMetadataRecords`).
 >
-> All commands in this subtopic analyze the `Package2Member` entity to find deprecated components. The Tooling API is used to analyze them and prepare a manifest for retrieval (`package.xml`) or deletion (`destructiveChanges.xml`). By nature, garbage commands are bound by the scope of the `Package2Member` and never catch metadata that is not packaged.
+> All commands in this subtopic analyze the `Package2Member` entity to find deprecated components. The Tooling API is used to analyze them and prepare manifests. By design, garbage commands are bound to the scope of the `Package2Member` and never gather metadata that is not packaged.
 
 ### Garbage Collector
 
