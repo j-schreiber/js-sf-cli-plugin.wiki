@@ -102,7 +102,9 @@ In source driven development, there is absolutely no reason to keep old flow ver
 
 #### Custom Fields and Custom Objects
 
-When a custom object or one of its fields is deleted (not purged), it is still on your org for 30 days. Salesforce appends the suffix `_del` (so `MyField__c` will become `MyField_del__c`). Unfortunately, these fields are still returned by the Tooling API and I have not yet found a reliable way to exclude them from results. Always analyze the manifest content before doing something with it!
+When a custom object or one of its fields is deleted (not purged), it is still on your org for 30 days. Salesforce appends the suffix `_del` (so `MyField__c` will become `MyField_del__c`). Unfortunately, these fields are still returned by the Tooling API and I have not yet found a reliable way to exclude them from results. I am considering a basic regex if the field ends with (`(_del)[\d]*(__c)`), but that would also exclude fields that were named that way deliberately 🤔.
+
+In any case, always analyze the manifest content before doing something with it!
 
 #### Custom Metadata Records
 
