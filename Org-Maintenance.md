@@ -90,7 +90,7 @@ Which will create the following `destructiveChanges.xml` with an empty `package.
 
 Reserved. Not implemented yet.
 
-### Specific behavior for certain Metadata Types
+### Special treatment for special Metadata Types
 
 Some metadata types are different and require special treatment. This section explains the design decisions behind some not-so-intuitive behavior.
 
