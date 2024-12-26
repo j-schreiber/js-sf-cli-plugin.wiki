@@ -96,11 +96,11 @@ Some metadata types are different and require special treatment. This section ex
 
 #### Flows and FlowDefinitions
 
-When you create a new flow, it is packaged as a `FlowDefinition` (prefix `300`). When the flow is deployed (as part of a package install), it is actually deployed as a flow version (which is the `Flow` entity, prefix `301`). You cannot change or delete `FlowDefinitions` directly, therefore the `garbage` commands retrieve all flow versions of a packaged "flow definition".
+When you create a new flow, it is packaged as a `FlowDefinition` (prefix `300`). When the flow is deployed (as part of a package install), it is actually deployed as a flow version (which is the `Flow` entity, prefix `301`). You cannot change or delete `FlowDefinitions` directly, therefore the `garbage` commands retrieve only flow versions.
 
-In source driven development, there is absolutely no reason to keep old flow versions. When you roll back, you either roll back to a previous commit, or you install an older package version. In both cases, when the flow was changed, a **new** flow version is created and set to active. Even if it was identical to an older version, you never reactivate the old one. Therefore, all outdated flow versions are treated as garbage, and are safe to delete.
+In source driven development, there is absolutely no reason to keep old flow versions. When you roll back, you either roll back to a previous commit, or you install an older package version. In both cases, a **new** flow version is created and set to active. Even if it was identical to an older version, you never reactivate the old one. Therefore, all outdated flow versions are treated as garbage, and are safe to delete.
 
-When the `FlowDefinition` itself is deprecated, this is a different story: Active flow versions cannot be deleted. In order to delete it, you need to set it to inactive first, then it is collected in garbage. This is not yet automated.
+When the `FlowDefinition` itself is deprecated (removed from the package), this is a different story: Active flow versions cannot be deleted. To delete it, you need to set it to inactive first, then it is collected in garbage. This is not yet automated.
 
 #### Custom Fields and Custom Objects
 
