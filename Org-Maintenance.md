@@ -98,7 +98,7 @@ Some metadata types are different and require special treatment. This section ex
 
 When you create a new flow, it is packaged as a `FlowDefinition` (prefix `300`). When the flow is deployed (as part of a package install), it is actually deployed as a flow version (which is the `Flow` entity, prefix `301`). You cannot change or delete `FlowDefinitions` directly, therefore the `garbage` commands retrieve all flow versions of a packaged "flow definition".
 
-In source driven development, there is absolutely no reason to keep old flow versions. When you roll back, you either roll back to a previous commit, or you install an older package version. In both cases, when the flow was changed, a **new** flow version is created and set to active. Even if it was identical to a old version, you never reactivate the old one. Therefore, all outdated flow versions are treated as garbage, and are deleted.
+In source driven development, there is absolutely no reason to keep old flow versions. When you roll back, you either roll back to a previous commit, or you install an older package version. In both cases, when the flow was changed, a **new** flow version is created and set to active. Even if it was identical to an older version, you never reactivate the old one. Therefore, all outdated flow versions are treated as garbage, and are safe to delete.
 
 #### Custom Fields and Custom Objects
 
