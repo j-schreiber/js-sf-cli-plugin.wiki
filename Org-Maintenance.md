@@ -1,17 +1,17 @@
-Maintenance commands help you keep your Org tidy. The vision for this family is to be the one-stop shop to find and retrieve unpackaged components or purge deprecated components after package upgrades. They use the Tooling API and essentially prepare package manifests that you can inspect and use.
+Maintenance commands help you keep your Org tidy. The vision for this family of commands is to be the one-stop shop to find components on your org that are safe to delete and aid you analysing and removing them.
 
 ## Garbage Commands
 
-Garbage commands analyze your Org for things you don't need anymore and that are safe to delete. They only process components that used to be packaged.
+Garbage is everything that was once part of an Unlocked Package, got deleted from source, but did not get erased on the target org when the package was upgraded. Garbage is exclusively scoped to Unlocked Packages, so it never collects managed or unpackaged components.
 
 > [!NOTE]
-> When a package is installed, the [`Package2Member`](https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/tooling_api_objects_package2member.htm) record holds the information which metadata component belongs to which package. There are several reasons, why components cannot be not deleted from the target org when a new package version is installed that has components removed. The most popular are: The package was upgraded with `DeprecateOnly` upgrade type, the component could not be deleted, because it was still referenced (mostly UI components like `LWC` or `QuickActions` that are still referenced on Layouts or ApexClasses referenced by outdated flow versions), or, simply because the component is never deleted _by design_ (`CustomFields` or `CustomMetadataRecords`).
+> When a package is installed, the [`Package2Member`](https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/tooling_api_objects_package2member.htm) record holds the information which metadata component belongs a package. There are several reasons, why components may not be deleted from the target org when  package version is installed that has components removed. The most popular are: The package was upgraded with `DeprecateOnly`, the component was still referenced by low code (mostly UI components like `LWC` or `QuickActions` on Layouts, or ApexClasses referenced by outdated flow versions). Additionally, some components are never deleted (`CustomFields` or `CustomMetadataRecords`).
 >
-> All commands in this subtopic analyze the `Package2Member` entity to find deprecated components. The Tooling API is used to analyze them and prepare manifests. By design, garbage commands are bound to the scope of the `Package2Member` and never gather metadata that is not packaged.
+> All commands in this subtopic analyse the `Package2Member` entity to find deprecated components. They prepare manifests and delegate actual deployment to `sf project deploy start`. By design, garbage commands are bound to the scope of the `Package2Member` and never gather metadata that is not packaged.
 
 ### Garbage Collector
 
-The garbage collector (`sf jsc maintain garbage collect`) finds components that were removed from package source. It exclusively uses the Org as reference, no git diffs are performed. Most of the time, the orgs in your pipeline will be slightly different. When you run it against an org with no packages installed (or the packages have never been upgraded), the result will be empty:
+The garbage collector (`sf jsc maintain garbage collect`) finds components that were removed from package source. It exclusively uses data available on the Org, no git diffs are performed. When you run it against an org with no packages installed (or the packages have never been upgraded), the result will be empty:
 
 ```json
 {
@@ -64,7 +64,7 @@ Now consider a package upgrade where you remove a `CustomLabel` and a `CustomFie
 }
 ```
 
-You can also create a manifest directly like this
+The `--json` flag is the best way to inspect the deprecated components that the collector found, as well as an overview of types that are not yet supported. You can also create a manifest directly:
 
 ```bash
 sf jsc maintain garbage collect --target-org MySandbox --output-dir tmp/test-1 --output-format DestructiveChangesXML
@@ -86,9 +86,11 @@ Which will create the following `destructiveChanges.xml` with an empty `package.
 </Package>
 ```
 
-### Garbage Cleaner
+After inspecting the manifest and making sure that you actually want to erase the components, you can get rid of them with a simple `sf project deploy start`.
 
-Reserved. Not implemented yet.
+### Garbage Disposer
+
+> Reserved. Not implemented yet.
 
 ### Special treatment for special Metadata Types
 
@@ -113,6 +115,14 @@ In any case, always analyze the manifest content before doing something with it!
 Custom Metadata Objects (and Fields) are custom objects. The _entity definitions_ are deployed and retrieved as `CustomObject` and `CustomField`. However, records of these entities are also their own types, and you retrieve them separately: You filter for the custom metadata type itself, e.g. `MyCustomMetadata__mdt`).
 
 The entity definitions are only included in garbage, if the definitions itself were removed from a package. The records, however, are included if the individual records were removed.
+
+### Exclude Components from Garbage Collection
+
+Sometimes, you want to exclude only individual deprecated components. Think about layouts or flexi pages that were once part of the package, but got moved to unpackaged metadata. To do this, navigate to Setup > Apps > Packaging > Installed Packages.
+
+Find the package where the component is located, open "Package Details" and click "View Components". Search for the component in the related list and click "Remove". This removes the component from the package (it still stays on the org) and puts it in an unpackaged state.
+
+> Unfortunately, there is no automated way to remove deprecated components from an installed package. You have to perform these steps manually.
 
 ## Clutter Commands
 
