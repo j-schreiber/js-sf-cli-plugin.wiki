@@ -16,4 +16,4 @@ A migration plan can be used to migrate data between orgs, export data to JSON f
 
 ## Maintain Commands
 
-Commands in this family help you keep your org tidy. Use them to analyse deprecated components ("package garbage"), or create package-manifests to retrieve or destroy them. Read more here: [[Org Maintenance]]
+Commands in this family help you keep your org tidy. Use them to search your org for "garbage" and dispose it. Read more here: [[Org Maintenance]]
