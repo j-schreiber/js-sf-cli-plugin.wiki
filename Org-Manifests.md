@@ -2,9 +2,11 @@ A org manifest is a **complete definition** of all packages and unpackaged metad
 
 Commands in this hierarchy let you generate, validate and rollout release manifests. The rollout command automatically determines if an artifact needs to be installed or can be skipped.
 
-# Understanding a manifest
+# Key Concepts Of The Org Manifest
 
-The manifest can be stored in the root folder as `org-manifest.yaml` or in a dedicated folder. By convention, all naming follows `snake_case`. A single manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../wiki/Glossary) are in sync.
+At the top level, an org manifest consists of `enviroments`, `artifacts`, and `options`. The heart of a manifest is the list of `artifacts`, that will be rolled out in the configured order. Each artifact mutates the Org. See [Artifacts](#artifacts) to learn more about supported types and how they are rolled out.
+
+By convention, naming artifacts or environments follows `snake_case`. The entire manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../wiki/Glossary) are in sync.
 
 ```yaml
 environments:
@@ -121,6 +123,14 @@ pims_overrides:
     prod: src/package-overrides/pims/main
 ```
 
+### Cron Jobs
+
+> Not implemented yet
+
+### Garbage Disposal
+
+> Not implemented yet
+
 ## Options
 
 The behaviour of the engine can be configured to certain aspects. If a setting can be set on manifest level and artifact level, the artifact always takes precedence, if present.
@@ -134,6 +144,10 @@ The behaviour of the engine can be configured to certain aspects. If a setting c
 `strict_environments` (Default: true): If false, ignores, if the target org is not present in mapped environments. If no match is found for a path-mapping, the step is skipped. If true, an error is raised.
  
 `pipefail` (Default: true): If true, an error in the artifacts pipe fails the entire rollout. If false, the rollout proceeds (but other errors may occur, due to dependencies).
+
+## Handling Multi-DevHub Environments
+
+At the moment, the manifest command only supports a single DevHub. The DevHub is needed to resolve package versions (`1.2.3`) to the correct `04t...` ids. If you have multiple DevHubs, you need to create one manifest.yaml per DevHub and call the `sf jsc manifest rollout` once per manifest.
 
 # Command Concepts
 
