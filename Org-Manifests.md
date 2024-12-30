@@ -2,7 +2,7 @@ A org manifest is a **complete definition** of all packages and unpackaged metad
 
 Commands in this hierarchy let you generate, validate and rollout release manifests. The rollout command automatically determines if an artifact needs to be installed or can be skipped.
 
-# Key Concepts Of The Org Manifest
+# Key Concepts
 
 At the top level, an org manifest consists of `enviroments`, `artifacts`, and `options`. The heart of a manifest is the list of `artifacts`, that will be rolled out in the configured order. Each artifact mutates the Org. See [Artifacts](#artifacts) to learn more about supported types and how they are rolled out.
 
