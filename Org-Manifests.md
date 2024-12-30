@@ -4,7 +4,7 @@ Commands in this hierarchy let you generate, validate and rollout release manife
 
 # Key Concepts
 
-At the top level, an org manifest consists of `enviroments`, `artifacts`, and `options`. The heart of a manifest is the list of `artifacts`, that will be rolled out in the configured order. Each artifact mutates the Org. See [Artifacts](#artifacts) to learn more about supported types and how they are rolled out.
+At the top level, an org manifest consists of `enviroments`, `artifacts`, and `options`. The heart of a manifest is the list of **Artifacts**, which tell the engine what needs to do. **Environments** allow you to deploy different source on Sandboxes and Production (for unpackaged artifacts), and **Options** let you configure some of the install/deploy behaviour.
 
 By convention, naming artifacts or environments follows `snake_case`. The entire manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../wiki/Glossary) are in sync.
 
@@ -43,11 +43,17 @@ artifacts:
 
 Environments are optional, you only need to define them, if you want to deploy different source based on the target environment. They are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest.
 
-The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to determine the source path. Read more here: [Source Path](#source-path).
+The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to determine the [source Path](#source-path).
 
 ## Artifacts
 
-This object is an ordered list of artifacts to deploy or install on the target org. Each artifact is evaluated individually. Each entry consists of an arbitrary name of the artifact (e.g. `utils`, `sales`, `order_management`, etc) and its definition.
+Each artifact is evaluated individually and mutates the target org. Artifacts are deployed or installed in order of appearance on the target org. The definition consists of an arbitrary name (e.g. `utils`, `sales`, `order_management`, etc), the `type` discriminator, and its details.
+
+```yaml
+artifacts:
+  artifact_name_1:
+    type: UnlockedPackage|Unpackaged|...
+```
 
 ### Unlocked Packages
 
