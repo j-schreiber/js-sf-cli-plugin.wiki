@@ -161,6 +161,14 @@ The behavior of the engine can be configured to certain aspects. If a setting ca
  
 `pipefail` (Default: true): If true, an error in the artifacts pipe fails the entire rollout. If false, the rollout proceeds (but other errors may occur, due to dependencies).
 
-## Handling Multi-DevHub Environments
+## Use Cases
+
+An overview of popular use cases and how to solve them with manifests.
+
+### Handling Multi-DevHub Environments
 
 At the moment, the manifest command only supports a single DevHub. The DevHub is needed to resolve package versions (`1.2.3`) to the correct `04t...` ids. If you have multiple DevHubs, you need to create one manifest.yaml per DevHub and call the `sf jsc manifest rollout` once per manifest.
+
+### Multi-Org Environments
+
+The Org Manifest was written with heterogenous multi-org environments in mind. The key principle is decoupling the package build processes (and related pipelines) from their rollouts. You fundamentally have one dedicated master repository per org hierarchy (production + attached sandboxes). That way, the repository can act as your deployment audit trail. Each org hierarchy can have its individual set of artifacts.
