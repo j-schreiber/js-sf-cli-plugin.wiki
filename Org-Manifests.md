@@ -1,10 +1,10 @@
-A org manifest is a **complete definition** of all packages and unpackaged metadata that should be "installed" on the target org. The manifest describes the desired state, not the things that change with this release.
+A org manifest is a **complete definition** of all packages and unpackaged metadata that should be "installed" on a given target org. The manifest describes the desired state, not the things that change with a particular release.
 
-Commands in this hierarchy let you generate, validate and rollout release manifests. The rollout command automatically determines if an artifact needs to be installed or can be skipped.
+Manifest commands help you to validate and rollout org manifests. The engine has enough smartness to determine, if a particular artifact can be skipped to save time.
 
 # Key Concepts
 
-At the top level, an org manifest consists of `enviroments`, `artifacts`, and `options`. The heart of a manifest is the list of **Artifacts**, which tell the engine what needs to do. **Environments** allow you to deploy different source on Sandboxes and Production (for unpackaged artifacts), and **Options** let you configure some of the install/deploy behaviour.
+At the top level, an org manifest consists of `environments`, `artifacts`, and `options`. The heart of a manifest is the list of **Artifacts**: they tell the engine what it needs to do. Artifacts have various types and are fundamentally just a "step to execute" in an ordered rollout plan. **Environments** allow you to deploy different variations of artifacts on Sandboxes and Production (for unpackaged artifacts), and **Options** let you configure some of the install/deploy behavior.
 
 By convention, naming artifacts or environments follows `snake_case`. The entire manifest is rolled out through all environments (e.g. Dev, UAT, Prod). A rollout is complete, if all environments in your [Org Hierarchy](../wiki/Glossary) are in sync.
 
@@ -39,15 +39,11 @@ artifacts:
     path: src/unpackaged/package-overrides/pims
 ```
 
-## Environments
-
-Environments are optional, you only need to define them, if you want to deploy different source based on the target environment. They are the fundamental link between your [Org Hierarchy](https://github.com/j-schreiber/js-sf-cli-plugin/wiki/Glossar#org-hierarchy), your pipeline implementation, and the release manifest.
-
-The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to determine the [source Path](#source-path).
-
 ## Artifacts
 
-Each artifact is evaluated individually and mutates the target org. Artifacts are deployed or installed in order of appearance on the target org. The definition consists of an arbitrary name (e.g. `utils`, `sales`, `order_management`, etc), the `type` discriminator, and its details.
+The fundamental unit that drives a manifest. When a manifest is rolled out, its artifacts are evaluated one-by-one, in order of appearance. An artifact is composed of one to many steps, which are applied to the org. The exact steps are determined at runtime (the most common situation is when a package artifact is skipped, because package version is already installed on the target org).
+
+The definition consists of an arbitrary name (e.g. `apex_utils`, `sales`, `order_management`, etc), the `type` discriminator, and its details. The rollout of a manifest is completed, when all steps of all artifacts were successfully applied.
 
 ```yaml
 artifacts:
@@ -58,7 +54,7 @@ artifacts:
 ### Unlocked Packages
 
 Unlocked packages are the most obvious artifacts. They make use of a DevHub's native artifact registry. They are currently only supported, if the specified DevHub (at pipeline level) owns all packages.
-You must specify the package id and the desired version to install, so the engine can resolve it to the correct subscriber package version id.
+You must specify the package id (`0Ho`) and the desired version to install, so the engine can resolve it to the correct subscriber package version id (`04t`)
 
 Unlocked packages are installed with the basic "sf package install" command and allow some additional options.
 
@@ -82,6 +78,8 @@ core_crm:
   package_id: 0Ho0X0000000001AAA
   installation_key: CORE_INSTALLATION_KEY
 ```
+
+> Injecting env-vars from keys.env is not yet implemented. Be patient.
 
 If you want to run the command locally, you can store installation keys in a file and set the key-file as a parameter for the rollout command. For example, create a file `keys.env` in a folder `secrets` in your project with your installation keys.
 
@@ -137,11 +135,23 @@ pims_overrides:
 
 > Not implemented yet
 
+## Environments
+
+Environments are optional, you only need to define them, if you want to deploy different source based on the target environment. They are the fundamental link between your [Org Hierarchy](../wiki/Glossary), your pipeline implementation, and the release manifest.
+
+```yaml
+environments:
+  dev_env_name: my-username@example.com.dev
+  prod_env_name: my-username@example.com
+```
+
+The engine evaluates the username of the target org it is currently deploying to. If it finds a match in the `environments` object, this match is used in `SourceDeploy` tasks (`Unpackaged` artifacts) to determine the [source Path](#source-path). There is no restriction on how many Sandboxes and/or Production envs you can add. It is mostly just a key/value pair that you can use in source-path configuration of unpackaged artifacts.
+
 ## Options
 
-The behaviour of the engine can be configured to certain aspects. If a setting can be set on manifest level and artifact level, the artifact always takes precedence, if present.
+> Not yet implemented. Default behavior is executed
 
-**Currently, settings are not implemented. Default behaviour is executed.**
+The behavior of the engine can be configured to certain aspects. If a setting can be set on manifest level and artifact level, the artifact always takes precedence, if present.
 
 `skip_if_installed` (Default: true): For all package artifacts, skip installation if the resolved version is already installed
 
@@ -154,17 +164,3 @@ The behaviour of the engine can be configured to certain aspects. If a setting c
 ## Handling Multi-DevHub Environments
 
 At the moment, the manifest command only supports a single DevHub. The DevHub is needed to resolve package versions (`1.2.3`) to the correct `04t...` ids. If you have multiple DevHubs, you need to create one manifest.yaml per DevHub and call the `sf jsc manifest rollout` once per manifest.
-
-# Command Concepts
-
-## Manifest generate
-
-Reserved for future use
-
-## Manifest validate
-
-Reserved for future use
-
-## Manifest rollout
-
-placeholder
