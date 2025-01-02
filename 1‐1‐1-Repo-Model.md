@@ -1,0 +1,1 @@
+Placeholder for a rework of my old blog posts to introduce the "1-1-1 setup template": https://lietzau-consulting.de/2020/05/source-management-sfdx-part-1/
