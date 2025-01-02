@@ -173,4 +173,4 @@ At the moment, the manifest command only supports a single DevHub. The DevHub is
 
 The Org Manifest was written with heterogenous multi-org environments in mind. The key principle is decoupling the release process (package build and promote) from deployments (general artifact rollouts). At the highest level, you have one dedicated "master repository" per [Org Hierarchy](../wiki/Glossary). That way, the repository can act as your deployment audit trail and has one manifest. The manifest tells you which artifacts are installed on the Orgs (we assume, that each hierarchy may be different). Changes to the manifest tell you what was released.
 
-This concept builds on the [1-1-1 Repo Model](../wiki/1-1-1-repo-model).
+This concept builds on the [1-1-1 Repo Model](../wiki/[1-1-1-repo-model](.../wiki/1%E2%80%901%E2%80%901-Repository-Model).
