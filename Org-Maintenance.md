@@ -92,6 +92,37 @@ After inspecting the manifest and making sure that you actually want to erase th
 
 > Reserved. Not implemented yet.
 
+### Supported Metadata Types
+
+This is an exhaustive list of all supported metadata types. If you feel comfortable reading source code, you can find the implementations here: [garbage-collection/entity-handlers/index.ts](https://github.com/j-schreiber/js-sf-cli-plugin/blob/main/src/garbage-collection/entity-handlers/index.ts)
+
+| Entity Definition Name     | Metadata Alias    | Notes                 |
+| -------------------------- | ----------------- | --------------------- |
+| `ExternalString`           | `CustomLabel`     |                       |
+| `ApexClass`                |                   |                       |
+| `BusinessProcess`          |                   |                       |
+| `AuraDefinitionBundle`     |                   |                       |
+| `FlowDefinition`           | `Flow`            | Exports flow versions ([1](#flows-and-flowdefinitions)) |
+| `LightningComponentBundle` |                   |                       |
+| `FlexiPage`                |                   |                       |
+| `CustomMetadataRecord`     |                   | Individual records, not their definitions ([2](#custom-metadata-records)) |
+| `Layout`                   |                   |                       |
+| `CustomObject`             |                   |                       |
+| `CustomField`              |                   | Ignores deleted fields ([3](#custom-fields-and-custom-objects)) |
+| `QuickActionDefinition`    | `QuickAction`     |                       |
+| `WorkflowAlert`            |                   |                       |
+| `WorkflowFieldUpdate`      |                   |                       |
+| `StaticResource`           |                   |                       |
+| `CustomTab`                |                   |                       |
+| `PermissionSet`            |                   |                       |
+| `ValidationRule`           |                   |                       |
+| `EmailTemplate`            |                   |                       |
+| `CompactLayout`            |                   |                       |
+| `GlobalValueSet`           |                   |                       |
+| `FieldSet`                 |                   |                       |
+| `CustomApplication`        |                   |                       |
+| `ProcessDefinition`        | `ApprovalProcess` |                       |
+
 ### Special treatment for special Metadata Types
 
 Some metadata types are different and require special treatment. This section explains the design decisions behind some not-so-intuitive behavior.
