@@ -86,7 +86,7 @@ Which will create the following `destructiveChanges.xml` with an empty `package.
 </Package>
 ```
 
-After inspecting the manifest and making sure that you actually want to erase the components, you can get rid of them with a simple `sf project deploy start`.
+After inspecting the manifest and making sure that you actually want to erase the components, you can get rid of them with a simple `sf project deploy start --metadata-dir tmp/test-1`.
 
 ### Garbage Disposer
 
