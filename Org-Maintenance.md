@@ -105,7 +105,7 @@ This is an exhaustive list of all supported metadata types. If you feel comforta
 | `FlowDefinition`           | `Flow`            | Exports flow versions ([1](#flows-and-flowdefinitions)) |
 | `LightningComponentBundle` |                   |                       |
 | `FlexiPage`                |                   |                       |
-| `CustomMetadataRecord`     |                   | Individual records, not their definitions ([2](#custom-metadata-records)) |
+| `CustomMetadataRecord`     | `CustomMetadata`  | Records, not definitions ([2](#custom-metadata-records)) |
 | `Layout`                   |                   |                       |
 | `CustomObject`             |                   |                       |
 | `CustomField`              |                   | Ignores deleted fields ([3](#custom-fields-and-custom-objects)) |
