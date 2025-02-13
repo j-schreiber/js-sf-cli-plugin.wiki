@@ -100,7 +100,7 @@ Once your plan is configured, you should quickly validate it against the source 
 sf jsc data export -p my-test-plan.yaml -o MyProductionOrg --validate-only
 ```
 
-Then, then it. The default output directory is an `exports/plan-name` folder in your project root.
+Then, run it. The default output directory is an `exports/plan-name` folder in your project root.
 
 ```bash
 sf jsc data export -p my-test-plan.yaml -o MyProductionOrg
