@@ -158,3 +158,25 @@ Find the package where the component is located, open "Package Details" and clic
 ## Clutter Commands
 
 When deprecated components are garbage, all unpackaged components are clutter. Not happy soup. Not implemented yet.
+
+## Examples and Typical Use Cases
+
+This section has some recipes how to solve common use cases by combining `maintain` commands with other standard commands.
+
+### Purge Outdated Flow Versions
+
+Filter garbage for `FlowDefinition`, export to `destructiveChanges.xml` and then run a regular `project deploy start`. Carefully review errors from deployments - order of appearance in package manifest actually matters.
+
+```bash
+sf jsc maintain garbage collect -o MyDevSandbox -m FlowDefinition -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
+sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
+```
+
+### Purge Custom Metadata Records of a Specific Type
+
+Custom Metadata records are deployed as `CustomMetadata`, but have to be filtered by their type's API name. For example, filter for `MyTriggerHandler__mdt` to get all deprecated records of this type.
+
+```bash
+sf jsc maintain garbage collect -o MyDevSandbox -m MyCustomMetadataType__mdt -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
+sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
+```
