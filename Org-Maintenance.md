@@ -161,7 +161,11 @@ When deprecated components are garbage, all unpackaged components are clutter. N
 
 ## Examples and Typical Use Cases
 
-This section has some recipes how to solve common use cases by combining `maintain` commands with other standard commands.
+This section has some recipes how to solve common use cases by combining `maintain` commands with other standard commands. The example `sf jsc maintain` commands all export to the same `metadata-dir`, so you can use this snippet to copy/paste.
+
+```bash
+sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
+```
 
 ### Purge Outdated Flow Versions
 
@@ -169,7 +173,6 @@ Filter garbage for `FlowDefinition`, export to `destructiveChanges.xml` and then
 
 ```bash
 sf jsc maintain garbage collect -o MyDevSandbox -m FlowDefinition -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
-sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
 ```
 
 ### Purge Custom Metadata Records of a Specific Type
@@ -178,5 +181,4 @@ Custom Metadata records are deployed as `CustomMetadata`, but have to be filtere
 
 ```bash
 sf jsc maintain garbage collect -o MyDevSandbox -m MyCustomMetadataType__mdt -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
-sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
 ```
