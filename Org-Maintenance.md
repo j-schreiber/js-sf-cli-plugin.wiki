@@ -167,9 +167,17 @@ This section has some recipes how to solve common use cases by combining `mainta
 sf project deploy validate --metadata-dir tmp/dev-sandbox-garbage -o MyDevSandbox
 ```
 
+### Purge a Deprecated Flow (with all Versions)
+
+When a package removes a flow, Salesforce does **not** deactivate or even delete the flow on the subscriber org. Instead, it is marked deprecated and stays active. To fetch all versions of a deprecated flow, simply filter for `FlowDefinition`.
+
+```bash
+sf jsc maintain garbage collect -o MyDevSandbox -m FlowDefinition -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
+```
+
 ### Purge Outdated Flow Versions
 
-Filter garbage for `FlowDefinition`, export to `destructiveChanges.xml` and then run a regular `project deploy start`. Carefully review errors from deployments - order of appearance in package manifest actually matters.
+By default, the garbage collector gathers all "Obsolete" flow versions, even if the flow itself is not deprecated. To fetch them, filter garbage for `FlowDefinition`. 
 
 ```bash
 sf jsc maintain garbage collect -o MyDevSandbox -m FlowDefinition -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
