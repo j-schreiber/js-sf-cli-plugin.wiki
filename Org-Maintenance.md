@@ -18,8 +18,7 @@ The garbage collector (`sf jsc maintain garbage collect`) finds components that 
   "status": 0,
   "result": {
     "deprecatedMembers": {},
-    "ignoredTypes": {},
-    "notImplementedTypes": [],
+    "unsupported": [],
     "totalDeprecatedComponentCount": 0
   },
   "warnings": []
@@ -40,7 +39,10 @@ Now consider a package upgrade where you remove a `CustomLabel` and a `CustomFie
           {
             "developerName": "My_Custom_Label",
             "fullyQualifiedName": "My_Custom_Label",
-            "subjectId": "1010X00000AVjnmQAD"
+            "subjectId": "1010X00000AVjnmQAD",
+            "subscriberPackageId": "033...",
+            "packageName": "My Test Package",
+            "deprecatedSinceVersion": "1.2.3"
           }
         ]
       },
@@ -51,13 +53,15 @@ Now consider a package upgrade where you remove a `CustomLabel` and a `CustomFie
           {
             "developerName": "MyCustomField",
             "fullyQualifiedName": "MyCustomObject__c.MyCustomField__c",
-            "subjectId": "00N9Q00000F5jokUAB"
+            "subjectId": "00N9Q00000F5jokUAB",
+            "subscriberPackageId": "033...",
+            "packageName": "My Test Package",
+            "deprecatedSinceVersion": "1.2.3"
           },
         ]
       }
     },
-    "ignoredTypes": {},
-    "notImplementedTypes": [],
+    "unsupported": [],
     "totalDeprecatedComponentCount": 2
   },
   "warnings": []
