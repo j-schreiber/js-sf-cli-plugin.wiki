@@ -2,7 +2,7 @@ Apex commands help you execute and manage apex-related functionality in your CI/
 
 ## Scheduler
 
-The scheduler module exposes `System.enqueueJob` and `System.abortJob` functionality to the command line. It brings low-level commands to `start`, `stop`, or `export` all scheduled jobs. The `manage` command is optimized for execution in CI pipelines.
+The scheduler module exposes `System.schedule` and `System.abortJob` functionality to the command line. It brings low-level commands to `start`, `stop`, or `export` all scheduled jobs. The `manage` command is optimized for execution in CI pipelines.
 
 ### Manage Scheduled Apex
 
