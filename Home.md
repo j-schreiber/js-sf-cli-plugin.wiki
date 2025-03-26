@@ -14,7 +14,7 @@ Commands in this family help you keep your org tidy. Use them to search your org
 
 ## Apex Commands
 
-These commands bring apex related functionality to your CI/CD pipeline: [[Apex Commands]]
+Executing Apex in a CI/CD friendly way: [[Apex Commands]]
 
 ## Plan Commands
 
