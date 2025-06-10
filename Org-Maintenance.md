@@ -194,3 +194,9 @@ Custom Metadata records are deployed as `CustomMetadata`, but have to be filtere
 ```bash
 sf jsc maintain garbage collect -o MyDevSandbox -m MyCustomMetadataType__mdt -f DestructiveChangesXML -d tmp/dev-sandbox-garbage
 ```
+
+## Limitations
+
+### Filtering packages and the presence of a DevHub
+
+The data model requires the presence of a DevHub in the context of a command execution to resolve `Package2Id` (starting with `0Ho`) to the universal `SubscriberPackageId` (starting with 033). Right now, the command accepts a DevHub as parameter, and only tries to resolve Ids with the supplied DevHub. If the DevHub does not know about this package, the Ids cannot be resolved, and therefore not be used to filter garbage results.
