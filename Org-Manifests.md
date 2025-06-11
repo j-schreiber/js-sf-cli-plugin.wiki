@@ -49,6 +49,26 @@ The definition consists of an arbitrary name (e.g. `apex_utils`, `sales`, `order
 artifacts:
   artifact_name_1:
     type: UnlockedPackage|Unpackaged|...
+    flags: (--)full-flag-name(=value)
+```
+
+`flags` are optional and can be used to override anything. They are applied after the artifact is parsed. As the engine simply passes them through, you can *technically* use them to manually hard-code a `--source-dir` or `--package`. Consult the documentation of the underlying commands to understand available flags and how to use them.
+
+The basic syntax for a flag is:
+
+```
+(--)flag-name(=value)
+```
+
+Meaning you **must** use the fully qualified name (`apex-compile`, not `a`), and you can **optionally** prefix with two dashes.
+If the flag requires a value (e.g. `all` or `package`), it is set `=` (no spaces). Multiple flags are separated by spaces. An example of a true/false flag and a key/value flag:
+
+```yaml
+artifacts:
+  artifact_name_1:
+    type: Unpackaged
+    path: ...
+    flags: wait=20 concise ignore-conflicts
 ```
 
 ### Unlocked Packages
@@ -98,7 +118,7 @@ sf jsc manifest rollout --manifest my-org-manifest.yaml --installation-keys secr
 
 ### Managed Packages
 
-Similar to unlocked packages, you can also specify managed packages. However, no DevHub is required.
+> Not implemented yet.
 
 ### Unpackaged
 
