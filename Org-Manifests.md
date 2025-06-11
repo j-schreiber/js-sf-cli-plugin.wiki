@@ -52,6 +52,8 @@ artifacts:
     flags: (--)full-flag-name(=value)
 ```
 
+### Overriding Command Flags
+
 `flags` are optional and can be used to override anything. They are applied after the artifact is parsed. As the engine simply passes them through, you can *technically* use them to manually hard-code a `--source-dir` or `--package`. Consult the documentation of the underlying commands to understand available flags and how to use them.
 
 The basic syntax for a flag is:
@@ -71,7 +73,11 @@ artifacts:
     flags: wait=20 concise ignore-conflicts
 ```
 
-### Unlocked Packages
+### Artifact Types
+
+An exhaustive list of all artifact types and how to configure them.
+
+#### Unlocked Packages
 
 Unlocked packages are the most obvious artifacts. They make use of a DevHub's native artifact registry. They are currently only supported, if the specified DevHub (at pipeline level) owns all packages.
 You must specify the package id (`0Ho`) and the desired version to install, so the engine can resolve it to the correct subscriber package version id (`04t`)
@@ -86,7 +92,7 @@ Unlocked packages are installed with the basic "sf package install" command and 
 
 `installation_key` (Optional): ...
 
-#### Handling Installation Keys
+##### Handling Installation Keys
 
 Installation keys are treated as secrets. You can't set them via command parameters or hard-code them in the manifest file. Instead, they are set as environment variables. Your plan file defines the variable name that is read for the installation key. If a package does not define an installation key variable name in the manifest, the engine tries to install it without a key.
 
@@ -116,17 +122,17 @@ Now, you can use this file when running the rollout command.
 sf jsc manifest rollout --manifest my-org-manifest.yaml --installation-keys secrets/keys.env
 ```
 
-### Managed Packages
+#### Managed Packages
 
 > Not implemented yet.
 
-### Unpackaged
+#### Unpackaged
 
 Any unpackaged metadata (in source format) can be specified as an "Unpackaged" artifact. A release manifest fundamentally does not distinguish between basic org settings, a package override or an unpackaged app. Its up to you how you organize the source files and configure your manifest to roll them out.
 
 `skip_if_unchanged` (Optional, Default: true): Similar to an unlocked package, you can tell the engine to skip 
 
-#### Source Path
+##### Source Path
 
 Each unpackaged artifact has two options: a single source path or a mapping of source paths per environment. A single path always deploys the same source, regardless of the target environment: 
 
@@ -147,11 +153,11 @@ pims_overrides:
     prod: src/package-overrides/pims/main
 ```
 
-### Cron Jobs
+#### Cron Jobs
 
 > Not implemented yet
 
-### Garbage Disposal
+#### Garbage Disposal
 
 > Not implemented yet
 
