@@ -66,6 +66,18 @@ An export consists of a simple key-value pair: `FieldApiName` and `localVariable
 
 You can select the following field types for export: `Id` (id), `Lookup` (reference), `String` (string), and `Number` (int).
 
+#### Export Tooling API Objects
+
+Tooling API objects are supported out-of-the-box. Simply add the `isToolingObject` to the object definition.
+
+```yaml
+- objectName: FlexiPage
+  isToolingObject: true
+  queryString: SELECT Id,DeveloperName FROM FlexiPage
+```
+
+Beware, that too many metadata objects have a `FullName` property that is only supported, if the query is limited to one row. Use the `queryString` and explicitly set fields for retrieval.
+
 #### Merge Multiple Exports
 
 It is possible to export different fields (also from different objects) to the same variable. This is useful, if you plan to use the variable to filter a polymorphic Lookup-field such as `Task.WhatId` or `ContentDocumentLink.LinkedEntityId`.
